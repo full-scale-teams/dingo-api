@@ -49,8 +49,6 @@ class LumenServiceProvider extends DingoServiceProvider
                 $reflection = new ReflectionClass($app);
 
                 $property = $reflection->getProperty('currentRoute');
-                $property->setAccessible(true);
-
                 return $property->getValue($app);
             });
         });
@@ -121,14 +119,12 @@ class LumenServiceProvider extends DingoServiceProvider
     protected function addRequestMiddlewareToBeginning(ReflectionClass $reflection)
     {
         $property = $reflection->getProperty('middleware');
-        $property->setAccessible(true);
 
         $middleware = $property->getValue($this->app);
 
         array_unshift($middleware, Request::class);
 
         $property->setValue($this->app, $middleware);
-        $property->setAccessible(false);
     }
 
     /**
@@ -141,7 +137,6 @@ class LumenServiceProvider extends DingoServiceProvider
     protected function gatherAppMiddleware(ReflectionClass $reflection)
     {
         $property = $reflection->getProperty('middleware');
-        $property->setAccessible(true);
 
         $middleware = $property->getValue($this->app);
 

@@ -252,7 +252,6 @@ class Lumen implements Adapter
 
         $reflection = new ReflectionClass($this->app);
         $property = $reflection->getProperty('middleware');
-        $property->setAccessible(true);
         $oldMiddlewares = $property->getValue($this->app);
         $newMiddlewares = [];
         foreach ($oldMiddlewares as $middle) {
@@ -261,7 +260,6 @@ class Lumen implements Adapter
             }
         }
         $property->setValue($this->app, $newMiddlewares);
-        $property->setAccessible(false);
     }
 
     /**
