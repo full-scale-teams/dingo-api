@@ -1,5 +1,5 @@
 {
-    "name": "api-ecosystem-for-laravel/dingo-api",
+    "name": "full-scale-teams/dingo-api",
     "description": "A RESTful API package for the Laravel and Lumen frameworks.",
     "keywords": [
         "api",
@@ -40,6 +40,9 @@
         "php-open-source-saver/jwt-auth": "^1.4 | ^2.8",
         "phpunit/phpunit": "^9.5|^10.5",
         "squizlabs/php_codesniffer": "~2.0"
+    },
+    "replace": {
+        "api-ecosystem-for-laravel/dingo-api": "4.7.1"
     },
     "suggest": {
         "php-open-source-saver/jwt-auth": "Protect your API with JSON Web Tokens.",
