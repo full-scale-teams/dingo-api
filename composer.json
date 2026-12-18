@@ -1,23 +1,34 @@
 {
     "name": "full-scale-teams/dingo-api",
-    "description": "A RESTful API package for the Laravel and Lumen frameworks.",
+    "description": "A RESTful API package for the Laravel and Lumen frameworks. Patched fork of api-ecosystem-for-laravel/dingo-api 4.7.1 for PHP 8.5.",
     "keywords": [
         "api",
         "dingo",
         "laravel",
-        "restful"
+        "restful",
+        "php85"
     ],
+    "homepage": "https://github.com/full-scale-teams/dingo-api",
     "license": "BSD-3-Clause",
     "authors": [
         {
-        "name": "Jason Lewis",
-        "email": "jason.lewis1991@gmail.com"
+            "name": "Jason Lewis",
+            "email": "jason.lewis1991@gmail.com"
         },
         {
             "name": "Max Snow",
             "email": "contact@maxsnow.me"
+        },
+        {
+            "name": "Full Scale",
+            "homepage": "https://fullscale.io",
+            "role": "Fork maintainer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/full-scale-teams/dingo-api/issues",
+        "source": "https://github.com/full-scale-teams/dingo-api"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/routing": "^9.0|^10.0|^11.0|^12.0",
