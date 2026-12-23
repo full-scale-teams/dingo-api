@@ -6,7 +6,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Dingo\Api\Routing\Router;
 use Illuminate\Console\Command;
-use Symfony\Component\Console\Input\InputOption;
 use Illuminate\Foundation\Console\RouteListCommand;
 
 class Routes extends RouteListCommand
@@ -26,11 +25,32 @@ class Routes extends RouteListCommand
     protected $routes;
 
     /**
-     * The console command name.
+     * The name and signature of the console command.
+     *
+     * This has to be a full signature. From Laravel 13 the parent command defines a
+     * signature of its own, which takes precedence over a name and over getOptions(),
+     * so without this the command would register itself as "route:list".
      *
      * @var string
      */
-    protected $name = 'api:routes';
+    protected $signature = 'api:routes
+                    {--json : Output the route list as JSON}
+                    {--method= : Filter the routes by method}
+                    {--action= : Filter the routes by action}
+                    {--name= : Filter the routes by name}
+                    {--domain= : Filter the routes by domain}
+                    {--middleware= : Filter the routes by middleware}
+                    {--path= : Only show routes matching the given path pattern}
+                    {--except-path= : Do not display the routes matching the given path pattern}
+                    {--r|reverse : Reverse the ordering of the routes}
+                    {--except-vendor : Do not display routes defined by vendor packages}
+                    {--only-vendor : Only display routes defined by vendor packages}
+                    {--sort= : The column (domain, method, uri, name, action) to sort by}
+                    {--versions=* : Filter the routes by version}
+                    {--S|scopes=* : Filter the routes by scopes}
+                    {--protected : Filter the protected routes}
+                    {--unprotected : Filter the unprotected routes}
+                    {--short : Get an abridged version of the routes}';
 
     /**
      * The console command description.
@@ -168,34 +188,6 @@ class Routes extends RouteListCommand
         }
 
         return $route;
-    }
-
-    /**
-     * Get the console command options.
-     *
-     * @return array
-     */
-    protected function getOptions()
-    {
-        $options = parent::getOptions();
-
-        foreach ($options as $key => $option) {
-            if ($option[0] == 'sort') {
-                unset($options[$key]);
-            }
-        }
-
-        return array_merge(
-            $options,
-            [
-                ['sort', null, InputOption::VALUE_OPTIONAL, 'The column (domain, method, uri, name, action) to sort by'],
-                ['versions', null, InputOption::VALUE_IS_ARRAY | InputOption::VALUE_OPTIONAL, 'Filter the routes by version'],
-                ['scopes', 'S', InputOption::VALUE_IS_ARRAY | InputOption::VALUE_OPTIONAL, 'Filter the routes by scopes'],
-                ['protected', null, InputOption::VALUE_NONE, 'Filter the protected routes'],
-                ['unprotected', null, InputOption::VALUE_NONE, 'Filter the unprotected routes'],
-                ['short', null, InputOption::VALUE_NONE, 'Get an abridged version of the routes'],
-            ]
-        );
     }
 
     /**
