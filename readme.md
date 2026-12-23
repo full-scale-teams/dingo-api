@@ -1,15 +1,18 @@
-> **Full Scale patched fork (`fs-4.7.1-php85`).** This branch is upstream
+> **Full Scale patched fork (`fs-4.7.1.2-laravel13`).** This branch is upstream
 > [`api-ecosystem-for-laravel/dingo-api`](https://github.com/api-ecosystem-for-laravel/dingo-api)
-> **v4.7.1** with a PHP 8.5 compatibility patch and nothing else:
+> **v4.7.1** with PHP 8.5 and Laravel 13 compatibility patches and nothing else:
 >
 > - removes every `ReflectionProperty::setAccessible()` call in `src/` (a no-op since PHP 8.1,
 >   `E_DEPRECATED` on PHP 8.5): the Laravel ones exactly as upstream
 >   [PR #74](https://github.com/api-ecosystem-for-laravel/dingo-api/pull/74), plus the same calls in the
 >   Lumen provider and Lumen routing adapter;
+> - allows Laravel 13 next to the earlier versions, and gives `api:routes` a full `$signature`: on
+>   Laravel 13 the inherited one made it register as `route:list`, which broke both commands;
 > - renames the package to `full-scale-teams/dingo-api` and declares
 >   `"replace": {"api-ecosystem-for-laravel/dingo-api": "4.7.1"}`.
 >
-> No behaviour change on PHP 8.2+. Drop this fork once upstream releases a PHP 8.5-clean version.
+> No behaviour change on PHP 8.2+. Drop this fork once upstream releases a version
+> that is clean on PHP 8.5 and has working route commands on Laravel 13.
 
 Note: This is an official and reasonably maintained fork of the popular https://github.com/dingo/api repository by one of the maintainers of that project. The reason it was forked is due to broken integrations with CI tools such as travis (which can only be fixed by owner), and in general to be able to better support the project and ensure non-breaking updates.
 
